@@ -1,0 +1,74 @@
+WATCH = ["AAPL","MSFT","TSLA","AMZN","GOOGL"]   # zastąp swoją listą
+def get_fundamentals(ticker):
+    t = yf.Ticker(ticker).info
+    return {
+      "ticker": ticker,
+      "price": t.get("currentPrice"),
+      "marketCap": t.get("marketCap"),
+      "pe": t.get("trailingPE"),
+      "eps": t.get("trailingEps"),
+      "debtToEquity": t.get("debtToEquity"),
+      "roe": t.get("returnOnEquity"),
+    }
+
+def get_news(ticker):
+    # przykładowo NewsAPI (wymaga klucza)
+    # q = f"{ticker} OR {ticker} stock"
+    # r = requests.get("https://newsapi.org/v2/everything", params={...})
+    # return r.json()
+    return []
+
+report = []
+for t in WATCH:
+    f = get_fundamentals(t)
+    n = get_news(t)
+    report.append((f,n))
+
+html = "<h1>Morning Report {}</h1>".format(date.today())
+for f,n in report:
+    html += f"<h2>{f['ticker']} - price {f['price']}</h2>"
+    html += f"<p>P/E: {f['pe']} | EPS: {f['eps']} | D/E: {f['debtToEquity']}</p>"
+    # dodaj newsy# This is a basic workflow to help you get started with Actions
+
+name: CI
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+
+      # Runs a single command using the runners shell
+      - name: Run a one-line script
+        run: echo Hello, world!
+
+      # Runs a set of commands using the runners shell
+      - name: Run a multi-line scriptmsg = MIMEText(html, 'html')
+msg['Subject'] = 'Daily Morning Investment Report'
+msg['From'] = 'your@mail.com'
+msg['To'] = 'you@mail.com'
+s = smtplib.SMTP('smtp.gmail.com', 587)
+s.starttls()
+s.login('your@mail.com', 'app_password')
+s.send_message(msg)
+s.quit()
+        run: |
+          echo Add other actions to build,
+          echo test, and deploy your project.
